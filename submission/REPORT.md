@@ -57,7 +57,7 @@
 | B4 | `act.py` | ACT | 67b0a00 | +1 |
 | B5 | `receipt.py` | CONTRACT | 7617bed | +1 |
 | Ca biên (lời khách tự khai) | `memory.py` | KNOW | be0f1e4 | +0 (chỉ có ca hợp đồng phát hiện) |
-| ST2: code tính tiền | `decide.py` | DECIDE | (commit ST2) | +3 |
+| ST2: code tính tiền | `decide.py` | DECIDE | ec9bda3 | +3 |
 
 - Bảng 2×2 (`results/cp4_compare.json`): fixed = 19, broken = 0, McNemar p = 0,000004 (both_pass = 21, both_fail = 0)
 - Ca bị thoái lui (nếu có) và lý do: không có.
