@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Hoàng Hải Nam (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): HOANGHAINAM-03694
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Hoàng Hải Nam | 202603694 | P1 | Làm cá nhân, kiêm P1–P5 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
