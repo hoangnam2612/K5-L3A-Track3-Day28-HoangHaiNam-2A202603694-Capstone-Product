@@ -40,4 +40,4 @@ python submission/demo.py C-001
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/10g3G340pMtr-Xj0B8dM32U0O_uOat8KT/view?usp=sharing
