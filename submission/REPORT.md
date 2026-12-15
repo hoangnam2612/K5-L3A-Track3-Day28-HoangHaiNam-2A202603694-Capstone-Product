@@ -64,8 +64,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: READY; quy tắc bị chặn: không có (lần chạy trước khi viết hồ sơ bị HOLD ở G7 vì thiếu giới hạn đã biết và kế hoạch rollback).
+- Nếu HOLD: cần gì để qua: không áp dụng ở bản cuối.
 
 ## 7. Đối chiếu dự đoán
 

@@ -35,15 +35,11 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
     b, a = before["case_pass_hat_k"], after["case_pass_hat_k"]
     table = paired_table(b, a)
-    common = b.keys() & a.keys()
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
-        "manifest_sha256": frozen_sha.strip(),
-        "pass_hat_k_before": before["pass_hat_k"],
-        "pass_hat_k_after": after["pass_hat_k"],
-        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
         "paired": table,
         "mcnemar_p": mcnemar_exact_p(table["fixed"], table["broken"]),
-        "fixed_cases": sorted(c for c in common if a[c] and not b[c]),
-        "regressed_cases": sorted(c for c in common if b[c] and not a[c]),
+        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
+        "regressed_cases": sorted(c for c in b.keys() & a.keys() if b[c] and not a[c]),
     }
