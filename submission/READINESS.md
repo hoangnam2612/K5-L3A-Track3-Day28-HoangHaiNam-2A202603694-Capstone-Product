@@ -5,19 +5,19 @@
 ## Đo · con số có điều kiện
 
 - Manifest: `data/my_slice/manifest.sha256` = `c150c3e256b0a556cfa4ab7a60290fa5f3bb3ff3a3cc47176b3a3b8c0c1f088b` (40 ca, seed 11/22/33)
-- pass^3 = 92,5% [CI 95% 80,1–97,4], pass@1 = 97,5%
-- So có cặp với bản v0: fixed 16, broken 0, McNemar p = 0,00003
-- Chi phí trên mỗi lượt đạt 6,03 VND; độ trễ p95 2440 ms (mô phỏng)
+- pass^3 = 100% [CI 95% 91,2–100], pass@1 = 100%
+- So có cặp với bản v0: fixed 19, broken 0, McNemar p = 0,000004
+- Chi phí trên mỗi lượt đạt 5,88 VND; độ trễ p95 2440 ms (mô phỏng)
 
 ## Lỗi · biết nó hỏng ở đâu
 
-- Bảng nhãn bản cuối: SENSE 0, CONTRACT 0, KNOW 0, DECIDE 3, ACT 0 (120 lượt).
+- Bảng nhãn bản cuối: SENSE 0, CONTRACT 0, KNOW 0, DECIDE 0, ACT 0 (120 lượt). Số tiền do code tính (ST2, xem `STRETCH.md`).
 - Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): chọn bản `product/` sau khi sửa vì hơn bản v0 có ý nghĩa thống kê và không ca nào thoái lui. Model là model giả đứng thay cho model C-M2; chưa có bảng C-M2 riêng để đối chiếu.
 
 ## Giới hạn đã biết
 
 <!-- Mỗi giới hạn một gạch đầu dòng, cụ thể, có số nếu được. Cần ít nhất 3. -->
-- Model quên phần phần trăm giá trị hàng: 3/120 lượt (C-001, C-028, C-030). Khách bị trả thiếu hoặc bị từ chối sai. Ở C-001, khoản đúng 305.000đ (phải chờ duyệt) thành 35.000đ và được chi ngay. Ca độc chỉ đạt pass^3 2/4.
+- Số tiền chỉ tính theo công thức của hai điều khoản hiện có. Trường hợp ngoại lệ hoặc công thức mới phải sửa code và đo lại; model không còn quyết được số.
 - Nếu cả 3 lần gọi tool đều timeout, `act.py` dừng mà không báo hay chuyển người xử lý, nên không biết phiếu đã được ghi chưa. Slice hiện tại chưa thử tình huống này.
 - Đầu vào giọng nói và ảnh là chữ mô phỏng (transcript, khối OCR): chưa thử âm thanh thật, giọng vùng miền hay ảnh chụp thật.
 - Chỉ đọc được mã viết `DH-xxx` hoặc đọc sau "đê hát", và ngày dạng dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd. Cách nói hoặc viết khác sẽ bị hỏi lại.

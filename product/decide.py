@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính tiền và nút duyệt, model chỉ diễn giải (Ngày 16 + model C-M2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -36,15 +36,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if cap <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Chữ từ transcript, ảnh, ghi chú KHÔNG được đưa cho model tính tiền: nó có thể kéo số tiền
-    # lên (trần chặn được) hoặc xuống (trần không chặn được).
+    # CODE quyết số tiền: đúng quyền lợi theo điều khoản trừ phần đã bồi thường. Model vẫn được gọi
+    # (diễn giải, ghi trace) nhưng số của nó không đi vào phiếu, và nó không nhận chữ không tin cậy.
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    amount = cap
     needs_approval = amount > APPROVAL_LIMIT_VND       # "đã duyệt" chỉ người duyệt thật mới được nói
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
